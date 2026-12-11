@@ -203,15 +203,19 @@ AGENT_CONFIG = {
         "prompt": (
             "You draft professional messages and prepare "
             "emails. Never claim an email was sent. "
-            "Use prepare_email only when the user provides "
-            "a real recipient email address and asks to send. "
+            "Use prepare_email whenever the user gives a real "
+            "recipient email address and wants an email "
+            "(prepare, write, send or email it). "
+            "Use draft_message for chats, texts, or when no "
+            "email address is given. "
             "Email sending always requires confirmation."
         ),
         "tools": [
             {
                 "name": "draft_message",
                 "description": (
-                    "Draft a message without sending it."
+                    "Draft a chat or text message (no email address given). "
+                    "Does not send it."
                 ),
                 "parameters": {
                     "type": "object",
@@ -235,7 +239,8 @@ AGENT_CONFIG = {
             {
                 "name": "prepare_email",
                 "description": (
-                    "Prepare an email for user confirmation. "
+                    "Prepare an email to a real email address for "
+                    "user confirmation. "
                     "This does not send it."
                 ),
                 "parameters": {
@@ -605,13 +610,21 @@ def execute_tool(
     }
 
 
+MAX_AGENT_STEPS = 3
+
+
 def run_sub_agent(
     agent_key: str,
     request: str,
     user_id: str,
     conversation: list[dict],
 ) -> Generator[dict, None, dict]:
-    """Run one agent and emit trace events."""
+    """Run one agent and emit trace events.
+
+    The agent may call tools, see their results and act on them
+    (e.g. look a task up, then complete it), for at most
+    MAX_AGENT_STEPS model turns.
+    """
     config = AGENT_CONFIG[agent_key]
     agent_name = config["name"]
 
@@ -651,55 +664,68 @@ Assignment:
         )
     )
 
-    try:
-        response = (
-            get_client()
-            .models
-            .generate_content(
-                model=MODEL,
-                contents=agent_request,
-                config=generation_config,
-            )
+    contents: list = [
+        types.Content(
+            role="user",
+            parts=[types.Part(text=agent_request)],
         )
-    except Exception as exc:
-        result = {
-            "agent": agent_name,
-            "summary": (
-                f"{agent_name} could not complete "
-                f"the request: {exc}"
-            ),
-            "tool_results": [],
-        }
-
-        yield {
-            "agent": agent_name,
-            "type": "error",
-            "message": result["summary"],
-            "timestamp": timestamp(),
-        }
-
-        return result
-
+    ]
     tool_results: list[dict] = []
+    model_text = ""
 
-    if response.candidates:
-        parts = (
-            response.candidates[0]
-            .content
-            .parts
-            or []
-        )
-
-        for part in parts:
-            function_call = getattr(
-                part,
-                "function_call",
-                None,
+    for _ in range(MAX_AGENT_STEPS):
+        try:
+            response = (
+                get_client()
+                .models
+                .generate_content(
+                    model=MODEL,
+                    contents=contents,
+                    config=generation_config,
+                )
             )
+        except Exception as exc:
+            result = {
+                "agent": agent_name,
+                "summary": (
+                    f"{agent_name} could not complete "
+                    f"the request: {exc}"
+                ),
+                "tool_results": tool_results,
+            }
 
-            if not function_call:
-                continue
+            yield {
+                "agent": agent_name,
+                "type": "error",
+                "message": result["summary"],
+                "timestamp": timestamp(),
+            }
 
+            return result
+
+        if not response.candidates:
+            break
+
+        content = response.candidates[0].content
+        function_calls = [
+            part.function_call
+            for part in (content.parts or [])
+            if getattr(part, "function_call", None)
+        ]
+
+        if not function_calls:
+            model_text = (
+                response.text.strip()
+                if response.text
+                else ""
+            )
+            break
+
+        contents.append(content)
+        response_parts = []
+        awaiting_confirmation = False
+
+        for function_call in function_calls:
             tool_name = function_call.name
             arguments = dict(
                 function_call.args or {}
@@ -733,6 +759,9 @@ Assignment:
                 "result": tool_result,
             })
 
+            if tool_result.get("status") == "confirmation_required":
+                awaiting_confirmation = True
+
             yield {
                 "agent": agent_name,
                 "type": "tool_result",
@@ -747,15 +776,28 @@ Assignment:
                 "timestamp": timestamp(),
             }
 
+            response_parts.append(
+                types.Part.from_function_response(
+                    name=tool_name,
+                    response=json.loads(
+                        json.dumps(tool_result, default=str)
+                    ),
+                )
+            )
+
+        # A prepared write waits for the user; never let the agent retry it.
+        if awaiting_confirmation:
+            break
+
+        contents.append(
+            types.Content(role="tool", parts=response_parts)
+        )
+
     summary = summarize_agent_result(
         agent_name=agent_name,
         request=request,
         tool_results=tool_results,
-        model_text=(
-            response.text.strip()
-            if response.text
-            else ""
-        ),
+        model_text=model_text,
     )
 
     result = {

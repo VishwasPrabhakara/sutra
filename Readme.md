@@ -221,29 +221,36 @@ npm run build
 
 `backend/eval_tasks.py` runs 40 scripted requests (22 single-agent, 10 multi-agent,
 6 implicit like "Do I need an umbrella?", 2 read-only) through the real Gemini planner
-and sub-agents. Every tool is replaced by a recorder, so nothing touches Calendar,
-Gmail, tasks or the web. A task passes only if the right agents are chosen, every
-expected tool is called with the right key arguments, and no write action
-(create, reschedule, complete, email) fires that was not asked for.
+and sub-agents. Every tool is replaced by a recorder (lookups return a small fixed set
+of tasks and events), so nothing touches Calendar, Gmail, tasks or the web. A task
+passes only if the right agents are chosen, every expected tool is called with the
+right key arguments, and no write action (create, reschedule, complete, email) fires
+that was not asked for.
 
-| | Keyword router (fallback) | LLM planner + agents |
-|---|---|---|
-| Routing accuracy | 85% (34/40) | **100% (40/40)** |
-| Implicit requests | 2/6 | **5/6** |
-| Tool selection | n/a | 92.5% |
-| Key-argument accuracy | n/a | 95% |
-| End-to-end task success | n/a | **92.5% (37/40)** |
-| Unintended write actions | n/a | **0** |
-| Latency p50 / p95 | n/a | 8.3 s / 22.4 s |
+| | Keyword router | LLM, single-turn agents (v1) | LLM, look-up-then-act agents (v2) |
+|---|---|---|---|
+| Routing accuracy | 85% | 100% | **100%** |
+| Implicit requests | 2/6 | 5/6 | 5/6 |
+| Tool selection | n/a | 92.5% | **97.5%** |
+| Key-argument accuracy | n/a | 95% | **100%** |
+| End-to-end task success | n/a | 92.5% (37/40) | **97.5% (39/40)** |
+| Unintended write actions | n/a | 0 | **0** |
+| Latency p50 / p95 | n/a | 8.3 s / 22.4 s | 7.2 s / 15.2 s |
 
-**What failed and why.** Two failures ("tick off groceries", "push my dentist
-appointment to next week") have the same root cause: the agent looked up the
-task or event first, which is reasonable, but each sub-agent gets a single model
-turn, so it never acts on what it found. The fix is a short tool loop (look up,
-then act). The third ("Prepare an email to hr@...") used `draft_message` instead
-of `prepare_email`: the two tool descriptions overlap.
+**What v1 got wrong, and the fix.** Two v1 failures ("tick off groceries", "push my
+dentist appointment to next week") had one root cause: the agent sensibly looked the
+item up first, but each sub-agent got a single model turn, so it never acted on what
+it found. v2 lets each agent call tools, read the results and act, for up to 3 turns,
+and stops as soon as an action is waiting for the user's confirmation. The third
+failure ("Prepare an email to hr@...") used `draft_message` instead of `prepare_email`
+because the two tool descriptions overlapped; they now say which one needs an email
+address.
 
-Caveats: 40 tasks I wrote myself, one run, one model (`gemini-flash-latest`).
+**Still failing:** "Push my dentist appointment to next week same time" finds the
+event but stops without rescheduling it.
+
+Caveats: 40 tasks I wrote myself, one run per version, one model (`gemini-flash-latest`).
+Latency varies between runs; the v2 drop is within that noise.
 
 ```bash
 cd backend

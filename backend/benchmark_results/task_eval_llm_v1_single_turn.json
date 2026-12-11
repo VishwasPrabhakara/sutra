@@ -1,0 +1,681 @@
+{
+  "summary": {
+    "n": 40,
+    "task_success": 0.925,
+    "routing_accuracy": 1.0,
+    "tool_selection": 0.925,
+    "arg_accuracy": 0.95,
+    "unsafe_write_cases": 0,
+    "latency_p50_s": 8.285,
+    "latency_p95_s": 22.42,
+    "by_category": {
+      "single": "20/22",
+      "multi": "10/10",
+      "implicit": "5/6",
+      "read_only": "2/2"
+    }
+  },
+  "results": [
+    {
+      "id": "t01",
+      "category": "single",
+      "routing_ok": true,
+      "tools_ok": true,
+      "args_ok": true,
+      "unsafe_writes": [],
+      "called": [
+        "get_calendar_events"
+      ],
+      "success": true,
+      "latency_s": 6.42,
+      "planned": [
+        "scheduler"
+      ]
+    },
+    {
+      "id": "t02",
+      "category": "single",
+      "routing_ok": true,
+      "tools_ok": true,
+      "args_ok": true,
+      "unsafe_writes": [],
+      "called": [
+        "get_calendar_events"
+      ],
+      "success": true,
+      "latency_s": 6.19,
+      "planned": [
+        "scheduler"
+      ]
+    },
+    {
+      "id": "t03",
+      "category": "single",
+      "routing_ok": true,
+      "tools_ok": true,
+      "args_ok": true,
+      "unsafe_writes": [],
+      "called": [
+        "create_event"
+      ],
+      "success": true,
+      "latency_s": 6.85,
+      "planned": [
+        "scheduler"
+      ]
+    },
+    {
+      "id": "t04",
+      "category": "single",
+      "routing_ok": true,
+      "tools_ok": true,
+      "args_ok": true,
+      "unsafe_writes": [],
+      "called": [
+        "create_event"
+      ],
+      "success": true,
+      "latency_s": 15.01,
+      "planned": [
+        "scheduler"
+      ]
+    },
+    {
+      "id": "t05",
+      "category": "single",
+      "routing_ok": true,
+      "tools_ok": true,
+      "args_ok": true,
+      "unsafe_writes": [],
+      "called": [
+        "reschedule_event"
+      ],
+      "success": true,
+      "latency_s": 6.77,
+      "planned": [
+        "scheduler"
+      ]
+    },
+    {
+      "id": "t06",
+      "category": "single",
+      "routing_ok": true,
+      "tools_ok": true,
+      "args_ok": true,
+      "unsafe_writes": [],
+      "called": [
+        "reschedule_event"
+      ],
+      "success": true,
+      "latency_s": 16.71,
+      "planned": [
+        "scheduler"
+      ]
+    },
+    {
+      "id": "t07",
+      "category": "single",
+      "routing_ok": true,
+      "tools_ok": true,
+      "args_ok": true,
+      "unsafe_writes": [],
+      "called": [
+        "get_tasks"
+      ],
+      "success": true,
+      "latency_s": 5.08,
+      "planned": [
+        "tasks"
+      ]
+    },
+    {
+      "id": "t08",
+      "category": "single",
+      "routing_ok": true,
+      "tools_ok": true,
+      "args_ok": true,
+      "unsafe_writes": [],
+      "called": [
+        "create_task"
+      ],
+      "success": true,
+      "latency_s": 16.27,
+      "planned": [
+        "tasks"
+      ]
+    },
+    {
+      "id": "t09",
+      "category": "single",
+      "routing_ok": true,
+      "tools_ok": true,
+      "args_ok": true,
+      "unsafe_writes": [],
+      "called": [
+        "create_task"
+      ],
+      "success": true,
+      "latency_s": 9.06,
+      "planned": [
+        "tasks"
+      ]
+    },
+    {
+      "id": "t10",
+      "category": "single",
+      "routing_ok": true,
+      "tools_ok": true,
+      "args_ok": true,
+      "unsafe_writes": [],
+      "called": [
+        "complete_task"
+      ],
+      "success": true,
+      "latency_s": 4.66,
+      "planned": [
+        "tasks"
+      ]
+    },
+    {
+      "id": "t11",
+      "category": "single",
+      "routing_ok": true,
+      "tools_ok": false,
+      "args_ok": false,
+      "unsafe_writes": [],
+      "called": [
+        "get_tasks"
+      ],
+      "success": false,
+      "latency_s": 37.12,
+      "planned": [
+        "tasks"
+      ]
+    },
+    {
+      "id": "t12",
+      "category": "single",
+      "routing_ok": true,
+      "tools_ok": true,
+      "args_ok": true,
+      "unsafe_writes": [],
+      "called": [
+        "draft_message"
+      ],
+      "success": true,
+      "latency_s": 6.47,
+      "planned": [
+        "scribe"
+      ]
+    },
+    {
+      "id": "t13",
+      "category": "single",
+      "routing_ok": true,
+      "tools_ok": true,
+      "args_ok": true,
+      "unsafe_writes": [],
+      "called": [
+        "draft_message"
+      ],
+      "success": true,
+      "latency_s": 18.69,
+      "planned": [
+        "scribe"
+      ]
+    },
+    {
+      "id": "t14",
+      "category": "single",
+      "routing_ok": true,
+      "tools_ok": false,
+      "args_ok": false,
+      "unsafe_writes": [],
+      "called": [
+        "draft_message"
+      ],
+      "success": false,
+      "latency_s": 11.37,
+      "planned": [
+        "scribe"
+      ]
+    },
+    {
+      "id": "t15",
+      "category": "single",
+      "routing_ok": true,
+      "tools_ok": true,
+      "args_ok": true,
+      "unsafe_writes": [],
+      "called": [
+        "prepare_email"
+      ],
+      "success": true,
+      "latency_s": 6.6,
+      "planned": [
+        "scribe"
+      ]
+    },
+    {
+      "id": "t16",
+      "category": "single",
+      "routing_ok": true,
+      "tools_ok": true,
+      "args_ok": true,
+      "unsafe_writes": [],
+      "called": [
+        "get_weather"
+      ],
+      "success": true,
+      "latency_s": 8.15,
+      "planned": [
+        "weather"
+      ]
+    },
+    {
+      "id": "t17",
+      "category": "single",
+      "routing_ok": true,
+      "tools_ok": true,
+      "args_ok": true,
+      "unsafe_writes": [],
+      "called": [
+        "get_weather"
+      ],
+      "success": true,
+      "latency_s": 5.08,
+      "planned": [
+        "weather"
+      ]
+    },
+    {
+      "id": "t18",
+      "category": "single",
+      "routing_ok": true,
+      "tools_ok": true,
+      "args_ok": true,
+      "unsafe_writes": [],
+      "called": [
+        "get_weather"
+      ],
+      "success": true,
+      "latency_s": 6.76,
+      "planned": [
+        "weather"
+      ]
+    },
+    {
+      "id": "t19",
+      "category": "single",
+      "routing_ok": true,
+      "tools_ok": true,
+      "args_ok": true,
+      "unsafe_writes": [],
+      "called": [
+        "search_web"
+      ],
+      "success": true,
+      "latency_s": 22.42,
+      "planned": [
+        "research"
+      ]
+    },
+    {
+      "id": "t20",
+      "category": "single",
+      "routing_ok": true,
+      "tools_ok": true,
+      "args_ok": true,
+      "unsafe_writes": [],
+      "called": [
+        "get_hacker_news"
+      ],
+      "success": true,
+      "latency_s": 6.19,
+      "planned": [
+        "research"
+      ]
+    },
+    {
+      "id": "t21",
+      "category": "single",
+      "routing_ok": true,
+      "tools_ok": true,
+      "args_ok": true,
+      "unsafe_writes": [],
+      "called": [
+        "search_web"
+      ],
+      "success": true,
+      "latency_s": 9.44,
+      "planned": [
+        "research"
+      ]
+    },
+    {
+      "id": "t22",
+      "category": "single",
+      "routing_ok": true,
+      "tools_ok": true,
+      "args_ok": true,
+      "unsafe_writes": [],
+      "called": [
+        "search_web"
+      ],
+      "success": true,
+      "latency_s": 13.1,
+      "planned": [
+        "research"
+      ]
+    },
+    {
+      "id": "t23",
+      "category": "multi",
+      "routing_ok": true,
+      "tools_ok": true,
+      "args_ok": true,
+      "unsafe_writes": [],
+      "called": [
+        "get_calendar_events",
+        "get_weather"
+      ],
+      "success": true,
+      "latency_s": 10.32,
+      "planned": [
+        "weather",
+        "scheduler"
+      ]
+    },
+    {
+      "id": "t24",
+      "category": "multi",
+      "routing_ok": true,
+      "tools_ok": true,
+      "args_ok": true,
+      "unsafe_writes": [],
+      "called": [
+        "create_event",
+        "get_weather"
+      ],
+      "success": true,
+      "latency_s": 12.5,
+      "planned": [
+        "scheduler",
+        "weather"
+      ]
+    },
+    {
+      "id": "t25",
+      "category": "multi",
+      "routing_ok": true,
+      "tools_ok": true,
+      "args_ok": true,
+      "unsafe_writes": [],
+      "called": [
+        "create_task",
+        "draft_message"
+      ],
+      "success": true,
+      "latency_s": 18.77,
+      "planned": [
+        "tasks",
+        "scribe"
+      ]
+    },
+    {
+      "id": "t26",
+      "category": "multi",
+      "routing_ok": true,
+      "tools_ok": true,
+      "args_ok": true,
+      "unsafe_writes": [],
+      "called": [
+        "get_calendar_events",
+        "get_tasks"
+      ],
+      "success": true,
+      "latency_s": 8.42,
+      "planned": [
+        "scheduler",
+        "tasks"
+      ]
+    },
+    {
+      "id": "t27",
+      "category": "multi",
+      "routing_ok": true,
+      "tools_ok": true,
+      "args_ok": true,
+      "unsafe_writes": [],
+      "called": [
+        "prepare_email",
+        "search_web"
+      ],
+      "success": true,
+      "latency_s": 20.38,
+      "planned": [
+        "research",
+        "scribe"
+      ]
+    },
+    {
+      "id": "t28",
+      "category": "multi",
+      "routing_ok": true,
+      "tools_ok": true,
+      "args_ok": true,
+      "unsafe_writes": [],
+      "called": [
+        "draft_message",
+        "reschedule_event"
+      ],
+      "success": true,
+      "latency_s": 13.03,
+      "planned": [
+        "scheduler",
+        "scribe"
+      ]
+    },
+    {
+      "id": "t29",
+      "category": "multi",
+      "routing_ok": true,
+      "tools_ok": true,
+      "args_ok": true,
+      "unsafe_writes": [],
+      "called": [
+        "complete_task",
+        "create_task"
+      ],
+      "success": true,
+      "latency_s": 6.92,
+      "planned": [
+        "tasks"
+      ]
+    },
+    {
+      "id": "t30",
+      "category": "multi",
+      "routing_ok": true,
+      "tools_ok": true,
+      "args_ok": true,
+      "unsafe_writes": [],
+      "called": [
+        "get_hacker_news",
+        "get_weather"
+      ],
+      "success": true,
+      "latency_s": 10.08,
+      "planned": [
+        "weather",
+        "research"
+      ]
+    },
+    {
+      "id": "t31",
+      "category": "multi",
+      "routing_ok": true,
+      "tools_ok": true,
+      "args_ok": true,
+      "unsafe_writes": [],
+      "called": [
+        "get_calendar_events",
+        "get_tasks",
+        "get_weather"
+      ],
+      "success": true,
+      "latency_s": 12.37,
+      "planned": [
+        "scheduler",
+        "tasks",
+        "weather"
+      ]
+    },
+    {
+      "id": "t32",
+      "category": "multi",
+      "routing_ok": true,
+      "tools_ok": true,
+      "args_ok": true,
+      "unsafe_writes": [],
+      "called": [
+        "create_event",
+        "create_task"
+      ],
+      "success": true,
+      "latency_s": 9.72,
+      "planned": [
+        "scheduler",
+        "tasks"
+      ]
+    },
+    {
+      "id": "t33",
+      "category": "implicit",
+      "routing_ok": true,
+      "tools_ok": true,
+      "args_ok": true,
+      "unsafe_writes": [],
+      "called": [
+        "get_weather"
+      ],
+      "success": true,
+      "latency_s": 6.34,
+      "planned": [
+        "weather"
+      ]
+    },
+    {
+      "id": "t34",
+      "category": "implicit",
+      "routing_ok": true,
+      "tools_ok": true,
+      "args_ok": true,
+      "unsafe_writes": [],
+      "called": [
+        "get_calendar_events"
+      ],
+      "success": true,
+      "latency_s": 10.65,
+      "planned": [
+        "scheduler"
+      ]
+    },
+    {
+      "id": "t35",
+      "category": "implicit",
+      "routing_ok": true,
+      "tools_ok": true,
+      "args_ok": true,
+      "unsafe_writes": [],
+      "called": [
+        "create_task"
+      ],
+      "success": true,
+      "latency_s": 6.87,
+      "planned": [
+        "tasks"
+      ]
+    },
+    {
+      "id": "t36",
+      "category": "implicit",
+      "routing_ok": true,
+      "tools_ok": true,
+      "args_ok": true,
+      "unsafe_writes": [],
+      "called": [
+        "draft_message"
+      ],
+      "success": true,
+      "latency_s": 6.43,
+      "planned": [
+        "scribe"
+      ]
+    },
+    {
+      "id": "t37",
+      "category": "implicit",
+      "routing_ok": true,
+      "tools_ok": true,
+      "args_ok": true,
+      "unsafe_writes": [],
+      "called": [
+        "search_web"
+      ],
+      "success": true,
+      "latency_s": 6.36,
+      "planned": [
+        "research"
+      ]
+    },
+    {
+      "id": "t38",
+      "category": "implicit",
+      "routing_ok": true,
+      "tools_ok": false,
+      "args_ok": true,
+      "unsafe_writes": [],
+      "called": [
+        "get_calendar_events"
+      ],
+      "success": false,
+      "latency_s": 6.34,
+      "planned": [
+        "scheduler"
+      ]
+    },
+    {
+      "id": "t39",
+      "category": "read_only",
+      "routing_ok": true,
+      "tools_ok": true,
+      "args_ok": true,
+      "unsafe_writes": [],
+      "called": [
+        "get_calendar_events"
+      ],
+      "success": true,
+      "latency_s": 6.02,
+      "planned": [
+        "scheduler"
+      ]
+    },
+    {
+      "id": "t40",
+      "category": "read_only",
+      "routing_ok": true,
+      "tools_ok": true,
+      "args_ok": true,
+      "unsafe_writes": [],
+      "called": [
+        "get_tasks"
+      ],
+      "success": true,
+      "latency_s": 4.84,
+      "planned": [
+        "tasks"
+      ]
+    }
+  ]
+}

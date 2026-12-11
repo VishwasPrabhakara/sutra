@@ -1,15 +1,15 @@
 {
   "summary": {
     "n": 40,
-    "task_success": 0.925,
+    "task_success": 0.975,
     "routing_accuracy": 1.0,
-    "tool_selection": 0.925,
-    "arg_accuracy": 0.95,
+    "tool_selection": 0.975,
+    "arg_accuracy": 1.0,
     "unsafe_write_cases": 0,
-    "latency_p50_s": 8.285,
-    "latency_p95_s": 22.42,
+    "latency_p50_s": 7.195,
+    "latency_p95_s": 15.19,
     "by_category": {
-      "single": "20/22",
+      "single": "22/22",
       "multi": "10/10",
       "implicit": "5/6",
       "read_only": "2/2"
@@ -27,7 +27,7 @@
         "get_calendar_events"
       ],
       "success": true,
-      "latency_s": 6.42,
+      "latency_s": 7.41,
       "planned": [
         "scheduler"
       ]
@@ -43,7 +43,7 @@
         "get_calendar_events"
       ],
       "success": true,
-      "latency_s": 6.19,
+      "latency_s": 7.62,
       "planned": [
         "scheduler"
       ]
@@ -59,7 +59,7 @@
         "create_event"
       ],
       "success": true,
-      "latency_s": 6.85,
+      "latency_s": 9.69,
       "planned": [
         "scheduler"
       ]
@@ -75,7 +75,7 @@
         "create_event"
       ],
       "success": true,
-      "latency_s": 15.01,
+      "latency_s": 13.25,
       "planned": [
         "scheduler"
       ]
@@ -91,7 +91,7 @@
         "reschedule_event"
       ],
       "success": true,
-      "latency_s": 6.77,
+      "latency_s": 7.43,
       "planned": [
         "scheduler"
       ]
@@ -107,7 +107,7 @@
         "reschedule_event"
       ],
       "success": true,
-      "latency_s": 16.71,
+      "latency_s": 7.11,
       "planned": [
         "scheduler"
       ]
@@ -123,7 +123,7 @@
         "get_tasks"
       ],
       "success": true,
-      "latency_s": 5.08,
+      "latency_s": 7.23,
       "planned": [
         "tasks"
       ]
@@ -139,7 +139,7 @@
         "create_task"
       ],
       "success": true,
-      "latency_s": 16.27,
+      "latency_s": 5.97,
       "planned": [
         "tasks"
       ]
@@ -155,7 +155,7 @@
         "create_task"
       ],
       "success": true,
-      "latency_s": 9.06,
+      "latency_s": 10.29,
       "planned": [
         "tasks"
       ]
@@ -171,7 +171,7 @@
         "complete_task"
       ],
       "success": true,
-      "latency_s": 4.66,
+      "latency_s": 6.75,
       "planned": [
         "tasks"
       ]
@@ -180,14 +180,14 @@
       "id": "t11",
       "category": "single",
       "routing_ok": true,
-      "tools_ok": false,
-      "args_ok": false,
+      "tools_ok": true,
+      "args_ok": true,
       "unsafe_writes": [],
       "called": [
-        "get_tasks"
+        "complete_task"
       ],
-      "success": false,
-      "latency_s": 37.12,
+      "success": true,
+      "latency_s": 5.61,
       "planned": [
         "tasks"
       ]
@@ -203,7 +203,7 @@
         "draft_message"
       ],
       "success": true,
-      "latency_s": 6.47,
+      "latency_s": 6.05,
       "planned": [
         "scribe"
       ]
@@ -219,7 +219,7 @@
         "draft_message"
       ],
       "success": true,
-      "latency_s": 18.69,
+      "latency_s": 7.16,
       "planned": [
         "scribe"
       ]
@@ -228,14 +228,14 @@
       "id": "t14",
       "category": "single",
       "routing_ok": true,
-      "tools_ok": false,
-      "args_ok": false,
+      "tools_ok": true,
+      "args_ok": true,
       "unsafe_writes": [],
       "called": [
-        "draft_message"
+        "prepare_email"
       ],
-      "success": false,
-      "latency_s": 11.37,
+      "success": true,
+      "latency_s": 6.69,
       "planned": [
         "scribe"
       ]
@@ -251,7 +251,7 @@
         "prepare_email"
       ],
       "success": true,
-      "latency_s": 6.6,
+      "latency_s": 5.38,
       "planned": [
         "scribe"
       ]
@@ -267,7 +267,7 @@
         "get_weather"
       ],
       "success": true,
-      "latency_s": 8.15,
+      "latency_s": 4.69,
       "planned": [
         "weather"
       ]
@@ -283,7 +283,7 @@
         "get_weather"
       ],
       "success": true,
-      "latency_s": 5.08,
+      "latency_s": 6.58,
       "planned": [
         "weather"
       ]
@@ -299,7 +299,7 @@
         "get_weather"
       ],
       "success": true,
-      "latency_s": 6.76,
+      "latency_s": 7.26,
       "planned": [
         "weather"
       ]
@@ -315,7 +315,7 @@
         "search_web"
       ],
       "success": true,
-      "latency_s": 22.42,
+      "latency_s": 5.64,
       "planned": [
         "research"
       ]
@@ -331,7 +331,7 @@
         "get_hacker_news"
       ],
       "success": true,
-      "latency_s": 6.19,
+      "latency_s": 4.56,
       "planned": [
         "research"
       ]
@@ -347,7 +347,7 @@
         "search_web"
       ],
       "success": true,
-      "latency_s": 9.44,
+      "latency_s": 6.92,
       "planned": [
         "research"
       ]
@@ -363,7 +363,7 @@
         "search_web"
       ],
       "success": true,
-      "latency_s": 13.1,
+      "latency_s": 5.19,
       "planned": [
         "research"
       ]
@@ -380,7 +380,7 @@
         "get_weather"
       ],
       "success": true,
-      "latency_s": 10.32,
+      "latency_s": 10.2,
       "planned": [
         "weather",
         "scheduler"
@@ -398,7 +398,7 @@
         "get_weather"
       ],
       "success": true,
-      "latency_s": 12.5,
+      "latency_s": 10.94,
       "planned": [
         "scheduler",
         "weather"
@@ -416,7 +416,7 @@
         "draft_message"
       ],
       "success": true,
-      "latency_s": 18.77,
+      "latency_s": 10.39,
       "planned": [
         "tasks",
         "scribe"
@@ -434,10 +434,10 @@
         "get_tasks"
       ],
       "success": true,
-      "latency_s": 8.42,
+      "latency_s": 10.04,
       "planned": [
-        "scheduler",
-        "tasks"
+        "tasks",
+        "scheduler"
       ]
     },
     {
@@ -452,7 +452,7 @@
         "search_web"
       ],
       "success": true,
-      "latency_s": 20.38,
+      "latency_s": 15.19,
       "planned": [
         "research",
         "scribe"
@@ -470,7 +470,7 @@
         "reschedule_event"
       ],
       "success": true,
-      "latency_s": 13.03,
+      "latency_s": 12.9,
       "planned": [
         "scheduler",
         "scribe"
@@ -488,7 +488,7 @@
         "create_task"
       ],
       "success": true,
-      "latency_s": 6.92,
+      "latency_s": 6.33,
       "planned": [
         "tasks"
       ]
@@ -505,7 +505,7 @@
         "get_weather"
       ],
       "success": true,
-      "latency_s": 10.08,
+      "latency_s": 7.6,
       "planned": [
         "weather",
         "research"
@@ -524,7 +524,7 @@
         "get_weather"
       ],
       "success": true,
-      "latency_s": 12.37,
+      "latency_s": 18.38,
       "planned": [
         "scheduler",
         "tasks",
@@ -543,7 +543,7 @@
         "create_task"
       ],
       "success": true,
-      "latency_s": 9.72,
+      "latency_s": 11.92,
       "planned": [
         "scheduler",
         "tasks"
@@ -560,7 +560,7 @@
         "get_weather"
       ],
       "success": true,
-      "latency_s": 6.34,
+      "latency_s": 7.02,
       "planned": [
         "weather"
       ]
@@ -576,7 +576,7 @@
         "get_calendar_events"
       ],
       "success": true,
-      "latency_s": 10.65,
+      "latency_s": 9.49,
       "planned": [
         "scheduler"
       ]
@@ -592,7 +592,7 @@
         "create_task"
       ],
       "success": true,
-      "latency_s": 6.87,
+      "latency_s": 8.04,
       "planned": [
         "tasks"
       ]
@@ -608,7 +608,7 @@
         "draft_message"
       ],
       "success": true,
-      "latency_s": 6.43,
+      "latency_s": 5.02,
       "planned": [
         "scribe"
       ]
@@ -624,7 +624,7 @@
         "search_web"
       ],
       "success": true,
-      "latency_s": 6.36,
+      "latency_s": 7.0,
       "planned": [
         "research"
       ]
@@ -640,7 +640,7 @@
         "get_calendar_events"
       ],
       "success": false,
-      "latency_s": 6.34,
+      "latency_s": 6.09,
       "planned": [
         "scheduler"
       ]
@@ -656,7 +656,7 @@
         "get_calendar_events"
       ],
       "success": true,
-      "latency_s": 6.02,
+      "latency_s": 6.53,
       "planned": [
         "scheduler"
       ]
@@ -672,7 +672,7 @@
         "get_tasks"
       ],
       "success": true,
-      "latency_s": 4.84,
+      "latency_s": 7.36,
       "planned": [
         "tasks"
       ]

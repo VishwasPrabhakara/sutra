@@ -18,6 +18,25 @@ from pathlib import Path
 import orchestrator
 
 HERE = Path(__file__).parent
+# Small fixed "world" so lookups return something the agent can act on.
+FIXTURES = {
+    "get_tasks": {
+        "status": "success",
+        "tasks": [
+            {"title": "Buy groceries", "priority": "medium", "status": "pending"},
+            {"title": "Update resume", "priority": "high", "status": "pending"},
+            {"title": "Book flights", "priority": "low", "status": "pending"},
+        ],
+    },
+    "get_calendar_events": {
+        "status": "success",
+        "events": [
+            {"title": "Planning", "start": "2026-12-12T10:00:00+05:30"},
+            {"title": "Team sync", "start": "2026-12-12T15:00:00+05:30"},
+            {"title": "Dentist appointment", "start": "2026-12-14T17:00:00+05:30"},
+        ],
+    },
+}
 WRITE_TOOLS = {
     "create_event",
     "reschedule_event",
@@ -107,10 +126,9 @@ def main() -> None:
         cases = cases[: args.limit]
 
     # Record tool calls instead of executing them: no real side effects.
-    orchestrator.execute_tool = lambda tool_name, arguments, user_id: {
-        "status": "success",
-        "note": "stubbed for evaluation",
-    }
+    orchestrator.execute_tool = lambda tool_name, arguments, user_id: FIXTURES.get(
+        tool_name, {"status": "success", "note": "stubbed for evaluation"}
+    )
 
     results = []
     for case in cases:
