@@ -217,6 +217,42 @@ npm run build
 
 ---
 
+## 📊 Evaluation: does the planner pick the right agents and tools?
+
+`backend/eval_tasks.py` runs 40 scripted requests (22 single-agent, 10 multi-agent,
+6 implicit like "Do I need an umbrella?", 2 read-only) through the real Gemini planner
+and sub-agents. Every tool is replaced by a recorder, so nothing touches Calendar,
+Gmail, tasks or the web. A task passes only if the right agents are chosen, every
+expected tool is called with the right key arguments, and no write action
+(create, reschedule, complete, email) fires that was not asked for.
+
+| | Keyword router (fallback) | LLM planner + agents |
+|---|---|---|
+| Routing accuracy | 85% (34/40) | **100% (40/40)** |
+| Implicit requests | 2/6 | **5/6** |
+| Tool selection | n/a | 92.5% |
+| Key-argument accuracy | n/a | 95% |
+| End-to-end task success | n/a | **92.5% (37/40)** |
+| Unintended write actions | n/a | **0** |
+| Latency p50 / p95 | n/a | 8.3 s / 22.4 s |
+
+**What failed and why.** Two failures ("tick off groceries", "push my dentist
+appointment to next week") have the same root cause: the agent looked up the
+task or event first, which is reasonable, but each sub-agent gets a single model
+turn, so it never acts on what it found. The fix is a short tool loop (look up,
+then act). The third ("Prepare an email to hr@...") used `draft_message` instead
+of `prepare_email`: the two tool descriptions overlap.
+
+Caveats: 40 tasks I wrote myself, one run, one model (`gemini-flash-latest`).
+
+```bash
+cd backend
+python eval_tasks.py --mode keyword          # baseline, no API calls
+python eval_tasks.py --mode llm --sleep 10   # ~100 Gemini calls
+```
+
+---
+
 ## 🔐 Security and Limitations
 
 - The public demo uses an opaque per-browser ID for state separation; this is

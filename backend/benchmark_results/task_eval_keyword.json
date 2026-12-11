@@ -1,0 +1,255 @@
+{
+  "summary": {
+    "n": 40,
+    "task_success": 0.85,
+    "routing_accuracy": 0.85,
+    "by_category": {
+      "single": "20/22",
+      "multi": "10/10",
+      "implicit": "2/6",
+      "read_only": "2/2"
+    }
+  },
+  "results": [
+    {
+      "id": "t01",
+      "category": "single",
+      "routing_ok": true,
+      "success": true
+    },
+    {
+      "id": "t02",
+      "category": "single",
+      "routing_ok": true,
+      "success": true
+    },
+    {
+      "id": "t03",
+      "category": "single",
+      "routing_ok": true,
+      "success": true
+    },
+    {
+      "id": "t04",
+      "category": "single",
+      "routing_ok": false,
+      "success": false
+    },
+    {
+      "id": "t05",
+      "category": "single",
+      "routing_ok": true,
+      "success": true
+    },
+    {
+      "id": "t06",
+      "category": "single",
+      "routing_ok": true,
+      "success": true
+    },
+    {
+      "id": "t07",
+      "category": "single",
+      "routing_ok": true,
+      "success": true
+    },
+    {
+      "id": "t08",
+      "category": "single",
+      "routing_ok": true,
+      "success": true
+    },
+    {
+      "id": "t09",
+      "category": "single",
+      "routing_ok": true,
+      "success": true
+    },
+    {
+      "id": "t10",
+      "category": "single",
+      "routing_ok": true,
+      "success": true
+    },
+    {
+      "id": "t11",
+      "category": "single",
+      "routing_ok": false,
+      "success": false
+    },
+    {
+      "id": "t12",
+      "category": "single",
+      "routing_ok": true,
+      "success": true
+    },
+    {
+      "id": "t13",
+      "category": "single",
+      "routing_ok": true,
+      "success": true
+    },
+    {
+      "id": "t14",
+      "category": "single",
+      "routing_ok": true,
+      "success": true
+    },
+    {
+      "id": "t15",
+      "category": "single",
+      "routing_ok": true,
+      "success": true
+    },
+    {
+      "id": "t16",
+      "category": "single",
+      "routing_ok": true,
+      "success": true
+    },
+    {
+      "id": "t17",
+      "category": "single",
+      "routing_ok": true,
+      "success": true
+    },
+    {
+      "id": "t18",
+      "category": "single",
+      "routing_ok": true,
+      "success": true
+    },
+    {
+      "id": "t19",
+      "category": "single",
+      "routing_ok": true,
+      "success": true
+    },
+    {
+      "id": "t20",
+      "category": "single",
+      "routing_ok": true,
+      "success": true
+    },
+    {
+      "id": "t21",
+      "category": "single",
+      "routing_ok": true,
+      "success": true
+    },
+    {
+      "id": "t22",
+      "category": "single",
+      "routing_ok": true,
+      "success": true
+    },
+    {
+      "id": "t23",
+      "category": "multi",
+      "routing_ok": true,
+      "success": true
+    },
+    {
+      "id": "t24",
+      "category": "multi",
+      "routing_ok": true,
+      "success": true
+    },
+    {
+      "id": "t25",
+      "category": "multi",
+      "routing_ok": true,
+      "success": true
+    },
+    {
+      "id": "t26",
+      "category": "multi",
+      "routing_ok": true,
+      "success": true
+    },
+    {
+      "id": "t27",
+      "category": "multi",
+      "routing_ok": true,
+      "success": true
+    },
+    {
+      "id": "t28",
+      "category": "multi",
+      "routing_ok": true,
+      "success": true
+    },
+    {
+      "id": "t29",
+      "category": "multi",
+      "routing_ok": true,
+      "success": true
+    },
+    {
+      "id": "t30",
+      "category": "multi",
+      "routing_ok": true,
+      "success": true
+    },
+    {
+      "id": "t31",
+      "category": "multi",
+      "routing_ok": true,
+      "success": true
+    },
+    {
+      "id": "t32",
+      "category": "multi",
+      "routing_ok": true,
+      "success": true
+    },
+    {
+      "id": "t33",
+      "category": "implicit",
+      "routing_ok": false,
+      "success": false
+    },
+    {
+      "id": "t34",
+      "category": "implicit",
+      "routing_ok": false,
+      "success": false
+    },
+    {
+      "id": "t35",
+      "category": "implicit",
+      "routing_ok": false,
+      "success": false
+    },
+    {
+      "id": "t36",
+      "category": "implicit",
+      "routing_ok": false,
+      "success": false
+    },
+    {
+      "id": "t37",
+      "category": "implicit",
+      "routing_ok": true,
+      "success": true
+    },
+    {
+      "id": "t38",
+      "category": "implicit",
+      "routing_ok": true,
+      "success": true
+    },
+    {
+      "id": "t39",
+      "category": "read_only",
+      "routing_ok": true,
+      "success": true
+    },
+    {
+      "id": "t40",
+      "category": "read_only",
+      "routing_ok": true,
+      "success": true
+    }
+  ]
+}
